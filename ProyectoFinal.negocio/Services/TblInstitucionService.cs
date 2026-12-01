@@ -75,7 +75,7 @@ namespace ProyectoFinal.Negocio.Services
                 sInstitucion_tipo = institucion.sInstitucion_tipo,
                 sInstitucion_nm = institucion.sInstitucion_nm,
                 sInstitucion_slug = institucion.sInstitucion_slug,
-                bInstitucion_estado = institucion.bInstitucion_estado // <--- Agrégala aquí también
+                bInstitucion_estado = institucion.bInstitucion_estado 
             };
         }
 

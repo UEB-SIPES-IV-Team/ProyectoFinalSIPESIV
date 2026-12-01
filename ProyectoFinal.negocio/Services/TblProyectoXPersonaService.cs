@@ -75,12 +75,11 @@ namespace ProyectoFinal.Negocio.Services
             return ProyectoXPersonasDTO;
         }
 
-        // 🟢 MÉTODO CORREGIDO: Llama directamente al repositorio de base de datos
         public async Task<List<ReadTblProyectoXPersonaDTO>> ObtenerIntegrantesPorProyectoAsync(long idProyecto)
         {
             try
             {
-                // Consulta al repositorio (BD / PostgreSQL Function)
+              
                 var listaEntidad = await _tblProyectoXPersonaRepository.ObtenerIntegrantesPorProyectoAsync(idProyecto);
                 var listaDTO = new List<ReadTblProyectoXPersonaDTO>();
 

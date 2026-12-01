@@ -46,9 +46,7 @@ namespace ProyectoFinal.Datos.Repository
         public async Task<TblPEvaluacion> ObtenerPorId(int idPEvaluacion)
         {
            
-            IEnumerable<TblPEvaluacion> result = await _database.GetData<TblPEvaluacion>(
-                "fn_tblpevaluacion_obtenerporid",
-                new { p_lpevaluacion_id = idPEvaluacion }
+            IEnumerable<TblPEvaluacion> result = await _database.GetData<TblPEvaluacion>("fn_tblpevaluacion_obtenerporid",new { p_lpevaluacion_id = idPEvaluacion }
             );
             return result.FirstOrDefault();
         }

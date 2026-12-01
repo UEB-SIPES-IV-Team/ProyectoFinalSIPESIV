@@ -81,8 +81,7 @@ namespace ProyectoFinal.Datos.Repository
         public async Task<PerfilUsuarioEntity?> ObtenerPerfil(int idUsuario)
         {
             IEnumerable<PerfilUsuarioEntity> resultado =
-                await _database.GetData<PerfilUsuarioEntity>(
-                    "fn_usuario_obtener_perfil",
+                await _database.GetData<PerfilUsuarioEntity>("fn_usuario_obtener_perfil",
                     new
                     {
                         p_lusuario_id = idUsuario
@@ -94,8 +93,7 @@ namespace ProyectoFinal.Datos.Repository
         public async Task<int> CambiarPassword(int idUsuario, string nuevoPassword)
         {
             IEnumerable<int> resultado =
-                await _database.GetData<int>(
-                    "fn_usuario_cambiar_password",
+                await _database.GetData<int>("fn_usuario_cambiar_password",
                     new
                     {
                         p_lusuario_id = idUsuario,

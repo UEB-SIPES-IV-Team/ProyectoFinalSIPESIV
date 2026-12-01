@@ -17,9 +17,7 @@ namespace ProyectoFinal.Datos.Repository
 
         public async Task Actualizar(TblPersona entidad)
         {
-            await _database.GetData<int?>(
-                "fn_tblpersona_actualizar",
-                new
+            await _database.GetData<int?>("fn_tblpersona_actualizar", new
                 {
                     p_lpersona_id = entidad.lPersona_id,
                     p_spersona_nm = entidad.sPersona_nm,
@@ -37,9 +35,7 @@ namespace ProyectoFinal.Datos.Repository
 
         public async Task Crear(TblPersona persona)
         {
-            await _database.GetData<int>(
-                "fn_tblpersona_crear",
-                new
+            await _database.GetData<int>("fn_tblpersona_crear",new
                 {
                     p_spersona_nm = persona.sPersona_nm,
                     p_spersona_aps = persona.sPersona_aps,
@@ -62,9 +58,7 @@ namespace ProyectoFinal.Datos.Repository
 
         public async Task<TblPersona> ObtenerPorId(int idPersona)
         {
-            IEnumerable<TblPersona> result = await _database.GetData<TblPersona>(
-                "fn_tblpersona_obtenerporid",
-                new { p_lpersona_id = idPersona } 
+            IEnumerable<TblPersona> result = await _database.GetData<TblPersona>("fn_tblpersona_obtenerporid",new { p_lpersona_id = idPersona } 
             );
             return result.FirstOrDefault();
         }
