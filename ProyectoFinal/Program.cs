@@ -20,6 +20,17 @@ if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
     throw new InvalidOperationException(
         "La clave JWT debe tener al menos 32 bytes.");
 
+// CORS: permite peticiones y SignalR desde las otras laptops en la red local
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("PermitirRedLocal", policy =>
+    {
+        policy.SetIsOriginAllowed(_ => true)
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+});
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -140,7 +151,8 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection(); // Desactivado para trabajar por HTTP local sin certificado
+app.UseCors("PermitirRedLocal");
 app.UseAuthentication();
 app.UseAuthorization();
 
